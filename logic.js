@@ -23,3 +23,40 @@ function getHumanChoice() {
   console.log(`getHumanChoice(): User has selected ${choice}!`);
   return choice;
 }
+
+function playGame() {
+  function playRound(humanChoice, computerChoice) {
+    if (humanChoice === computerChoice) {
+      console.log(`User and computer both choose ${humanChoice}! Tie!`);
+    } else if (
+      (humanChoice === "rock" && computerChoice === "scissors") ||
+      (humanChoice === "paper" && computerChoice === "rock") ||
+      (humanChoice === "scissors" && computerChoice === "paper")
+    ) {
+      console.log(
+        `User selects ${humanChoice} and computer selects ${computerChoice}! User wins!`
+      );
+      humanScore++;
+    } else {
+      console.log(
+        `User selects ${humanChoice} and computer selects ${computerChoice}! Computer wins!`
+      );
+      computerScore++;
+    }
+    return;
+  }
+  let numRounds = 5;
+  for (let i = 0; i < numRounds; i++) {
+    console.log(`Round #${i + 1}!`);
+    const humanSelection = getHumanChoice();
+    const computerSelection = getComputerChoice();
+
+    playRound(humanSelection, computerSelection);
+  }
+  console.log(`Game statistics: 
+    User wins: ${humanScore}
+    User losses: ${computerScore}
+    User ties: ${numRounds-humanScore-computerScore}`);
+}
+
+playGame();
